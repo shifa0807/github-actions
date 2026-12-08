@@ -12,3 +12,6 @@ jobs:
 
       - name: JS Validate Github Action
         run: test -f .github/workflows/script.js
+
+      - name: JS Validate Github Action
+        run: node --check .github/workflows/script.js
