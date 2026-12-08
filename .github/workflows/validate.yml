@@ -1,0 +1,14 @@
+name: validate workflow
+on: push 
+jobs:
+  validate-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Github Action
+        uses: actions/checkout@v4
+        
+      - name: HTML Validate Github Action
+        run: test -f index.html
+
+      - name: JS Validate Github Action
+        run: test -f script.js
