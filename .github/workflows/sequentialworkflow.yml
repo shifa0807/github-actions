@@ -1,5 +1,5 @@
 name: Sequential Workflow
-on: workflow_dispatch
+on: push
 jobs:
   validate-html:
     runs-on: ubuntu-latest
@@ -7,7 +7,7 @@ jobs:
       - name: get-repo-code
         uses: actions/checkout@v4
       - name: validate html file
-        run: test -f index.html
+        run: test -f .github/workflows/index.html
   validate-js:
     needs: validate-html
     runs-on: ubuntu-latest
@@ -15,7 +15,7 @@ jobs:
       - name: get-repo-code
         uses: actions/checkout@v4
       - name: validate js file
-        run: test -f script.js
+        run: test -f .github/workflows/script.js
   validate-code:
     needs: validate-js
     runs-on: ubuntu-latest
@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: validate js code
-        run: node --check script.js
+        run: node --check .github/workflows/script.js
 
       - name: validate html code
-        run: npx htmlhint index.html
+        run: npx htmlhint .github/workflows/index.html

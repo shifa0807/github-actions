@@ -7,18 +7,18 @@ jobs:
       - name: get-repo-code
         uses: actions/checkout@v4
       - name: validate html file
-        run: test -f index.html
+        run: test -f .github/workflows/index.html
       - name: validate html code
-        run: npx htmlhint index.html
+        run: npx htmlhint .github/workflows/index.html
   validate-js:
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-code
         uses: actions/checkout@v4
       - name: validate js file
-        run: test -f script.js
+        run: test -f .github/workflows/script.js
       - name: validate js code
-        run: node --check script.js
+        run: node --check .github/workflows/script.js
   validate-code:
     runs-on: ubuntu-latest
     steps:
