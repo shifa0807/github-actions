@@ -1,0 +1,45 @@
+name: Conditional Jobs Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Testing
+        run: echo "All tests passed successfully!"
+
+  deploy:
+    name: Conditional Deployment
+    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+
+    steps:
+      - name: Deploy Application
+        run: echo "Deployment successful!"
+
+  failure-job:
+    name: Handle Test Failure
+    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ failure() }}
+
+    steps:
+      - name: Show Failure Message
+        run: echo "Tests failed!"
+
+  skip-job:
+    name: Skip This Job
+    runs-on: ubuntu-latest
+    if: ${{ false }}
+
+    steps:
+      - name: Skipped Step
+        run: echo "This job will not run."
