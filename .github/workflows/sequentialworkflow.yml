@@ -1,5 +1,5 @@
 name: Sequential Workflow
-on: push
+on: workflow_dispatch
 jobs:
   validate-html:
     runs-on: ubuntu-latest
