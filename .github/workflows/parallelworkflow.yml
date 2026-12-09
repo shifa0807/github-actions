@@ -1,0 +1,28 @@
+name: Parallel Workflow
+on: push
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      - name: validate html file
+        run: test -f index.html
+      - name: validate html code
+        run: npx htmlhint index.html
+  validate-js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      - name: validate js file
+        run: test -f script.js
+      - name: validate js code
+        run: node --check script.js
+  validate-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      - name: validate all files
+        run: echo "All validation jobs are running independently"
